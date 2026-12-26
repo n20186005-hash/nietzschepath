@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { mapGuidePaths } from "./content/mapGuide";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nietzschepath.com";
@@ -29,12 +30,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
-    {
-      url: `${baseUrl}/carte-chemin-de-nietzsche`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
+    ...Object.values(mapGuidePaths).map((path) => ({
+      url: `${baseUrl}${path}`,
+      changeFrequency: "weekly" as const,
       priority: 0.8,
-    },
+      alternates: {
+        languages: {
+          fr: `${baseUrl}${mapGuidePaths.fr}`,
+          en: `${baseUrl}${mapGuidePaths.en}`,
+          "x-default": `${baseUrl}${mapGuidePaths.fr}`,
+        },
+      },
+    })),
     {
       url: `${baseUrl}/difficulte-chemin-de-nietzsche`,
       lastModified: new Date(),

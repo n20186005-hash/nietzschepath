@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ExternalLink, MapPin, Moon, Star, Sun } from "lucide-react";
 import { useTheme } from "../ThemeProvider";
 import { factValues, HERO_IMAGE, MAPS_URL, pageCopy } from "../content/trailData";
@@ -8,9 +9,11 @@ import { getTopicStructuredData, TopicPageKey, topicGallery, topicLinks, topicPa
 
 type TopicPageProps = {
   topicKey: TopicPageKey;
+  children?: ReactNode;
+  guideTitle?: string;
 };
 
-export default function TopicPage({ topicKey }: TopicPageProps) {
+export default function TopicPage({ topicKey, children, guideTitle }: TopicPageProps) {
   const { theme, toggleTheme } = useTheme();
   const topic = topicPages[topicKey];
   const structuredData = getTopicStructuredData(topicKey);
@@ -54,8 +57,13 @@ export default function TopicPage({ topicKey }: TopicPageProps) {
               {topic.eyebrow}
             </p>
             <h1 className="mt-4 font-serif text-4xl tracking-tight text-black dark:text-white md:text-6xl">
-              {topic.title}
+              {guideTitle ?? topic.title}
             </h1>
+            {children && (
+              <a href="#itineraires" className="mt-4 inline-flex min-h-12 items-center underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                Voir les cinq itinéraires autour d’Èze
+              </a>
+            )}
             <p className="mt-6 text-lg leading-8 text-stone-700 dark:text-stone-300 md:text-2xl md:leading-10">
               {topic.hero}
             </p>
@@ -236,6 +244,8 @@ export default function TopicPage({ topicKey }: TopicPageProps) {
           <p className="mt-4">Sources consultées le 2 novembre 2026. Vérifiez les conditions locales avant votre visite.</p>
           <ul className="mt-4 space-y-3">{topic.sources.map((source) => <li key={source.href}><a className="underline underline-offset-4" href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul>
         </section>}
+
+        {children}
 
         <section className="grid gap-6 lg:grid-cols-3">
           {topicGallery.map((image) => (
